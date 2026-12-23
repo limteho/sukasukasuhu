@@ -1,0 +1,410 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #EAF3E8;
+    min-height: 100vh;
+    padding: 25px 14px;
+    color: #607D75;
+}
+
+
+
+.app {
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+}
+
+
+
+header {
+    text-align: center;
+    margin: 20px 0 25px;
+}
+
+
+.ascii-art {
+    font-family: monospace;
+    font-size: 7px;
+    line-height: 1.2;
+    text-align: center;
+    color: #607D75;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 0 auto 18px;
+    white-space: pre;
+}
+
+
+.top-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 900;
+    color: #829B91;
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-size: 29px;
+    color: #607D75;
+    font-weight: 900;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #829B91;
+    margin-top: 5px;
+}
+
+
+
+.search-box {
+    display: flex;
+    gap: 8px;
+    background: #FFFFFF;
+    padding: 8px;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #A9C9DE44;
+    margin-bottom: 18px;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #607D75;
+    background: transparent;
+}
+
+.search-box input::placeholder {
+    color: #A1B8AE;
+}
+
+.search-box button {
+    border: none;
+    border-radius: 14px;
+    background: #A9C9DE;
+    color: #405D6D;
+    padding: 10px 17px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.search-box button:hover {
+    background: #91B8D0;
+}
+
+.search-box button:active {
+    transform: scale(0.95);
+}
+
+
+
+.weather-card {
+    background: #FFFDF5;
+    border-radius: 28px;
+    padding: 22px 18px;
+    box-shadow: 0 8px 25px #A9C9DE33;
+    min-height: 300px;
+}
+
+
+
+.empty-state {
+    text-align: center;
+    padding: 35px 5px;
+}
+
+.empty-state h2 {
+    color: #607D75;
+    margin: 12px 0 5px;
+    font-size: 20px;
+}
+
+.empty-state p {
+    font-size: 13px;
+    color: #829B91;
+}
+
+
+.character {
+    font-size: 85px;
+    text-align: center;
+    margin: 10px auto;
+    display: block;
+}
+
+.idle {
+    animation: float 3s ease-in-out infinite;
+}
+
+.weather-character {
+    font-size: 83px;
+    text-align: center;
+    margin: 5px auto;
+    display: block;
+}
+
+
+
+.sunny {
+    animation: sunshine 2s ease-in-out infinite;
+}
+
+
+
+.cloudy {
+    animation: float 3s ease-in-out infinite;
+}
+
+
+
+.rainy {
+    animation: rainDance 1.5s ease-in-out infinite;
+}
+
+
+
+.stormy {
+    animation: shake 0.5s infinite;
+}
+
+
+
+.snowy {
+    animation: snowFloat 3s ease-in-out infinite;
+}
+
+/* Character animations */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes sunshine {
+    0%, 100% {
+        transform: rotate(-8deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(8deg) scale(1.12);
+    }
+}
+
+@keyframes rainDance {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(8px) rotate(5deg);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes snowFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(10deg);
+    }
+}
+
+
+
+.city-name {
+    text-align: center;
+    color: #607D75;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.local-time {
+    text-align: center;
+    color: #829B91;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.temperature {
+    font-size: 48px;
+    text-align: center;
+    color: #607D75;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+.condition {
+    text-align: center;
+    color: #829B91;
+    text-transform: capitalize;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.detail {
+    background: #EAF3E8;
+    border-radius: 17px;
+    padding: 13px 10px;
+    transition: transform 0.2s;
+}
+
+.detail:hover {
+    transform: translateY(-3px);
+}
+
+.detail span {
+    display: block;
+    color: #829B91;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.detail strong {
+    display: block;
+    color: #607D75;
+    font-size: 15px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+
+
+.section-title {
+    font-size: 14px;
+    color: #607D75;
+    margin: 22px 0 10px;
+    font-weight: 900;
+}
+
+.sun-times {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.sun-box {
+    background: #DCECF5;
+    padding: 13px;
+    border-radius: 17px;
+    text-align: center;
+}
+
+.sun-box span {
+    display: block;
+    font-size: 11px;
+    color: #607D75;
+}
+
+.sun-box strong {
+    display: block;
+    color: #405D6D;
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+
+#error {
+    color: #C47777;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+
+
+footer {
+    text-align: center;
+    font-size: 11px;
+    color: #829B91;
+    padding: 22px 0;
+}
+
+
+
+@media (max-width: 360px) {
+
+    body {
+        padding: 18px 10px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .weather-card {
+        padding: 18px 13px;
+    }
+
+    .temperature {
+        font-size: 42px;
+    }
+
+    .detail {
+        padding: 11px 8px;
+    }
+
+    .detail strong {
+        font-size: 13px;
+    }
+
+    .search-box button {
+        padding: 10px 13px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
